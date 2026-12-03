@@ -1,0 +1,7 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+worker/.dev.vars
+worker/.wrangler/
+worker/node_modules/

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Talk with Auntie CeCe, David Young's Entertainment Engineer. Say Hey Auntie CeCe." />
+  <title>Talk with Auntie CeCe</title>
+  <link rel="icon" href="assets/auntie-cece.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="nebula" aria-hidden="true"></canvas>
+  <div class="app">
+    <header class="top">
+      <div class="titles">
+        <h1>Talk with Auntie CeCe</h1>
+        <p class="role">Entertainment Engineer</p>
+      </div>
+      <div class="top-actions">
+        <span id="mode-pill" class="mode-pill">Free mode</span>
+        <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13.5a7.7 7.7 0 0 0 .1-1.5 7.7 7.7 0 0 0-.1-1.5l2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-2.6-1.5l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4L8.6 3.8A7.4 7.4 0 0 0 6 5.3l-2.4-1a.5.5 0 0 0-.6.2L1.1 7.8a.5.5 0 0 0 .1.6l2 1.6a7.7 7.7 0 0 0 0 3l-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3a.5.5 0 0 0 .6.2l2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5a.5.5 0 0 0 .5.4h3.8a.5.5 0 0 0 .5-.4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1a.5.5 0 0 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.6zM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <p id="listen-pill" class="listen-pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V7a4 4 0 0 0-4-4zm-1 14.9A7 7 0 0 1 5 11H3a9 9 0 0 0 8 8.9V22h2v-2.1A9 9 0 0 0 21 11h-2a7 7 0 0 1-6 6.9z"/></svg>
+      <span>Listening for “Hey Auntie CeCe”</span>
+    </p>
+    <p id="speech-note" class="speech-note" hidden></p>
+
+    <div class="layout">
+      <section id="free-stage" class="free-stage">
+        <div id="portrait-wrap" class="portrait-wrap">
+          <img id="portrait" data-portrait src="assets/auntie-cece.png" alt="Auntie CeCe, a Ghanaian woman with curly hair and gold jewelry" />
+        </div>
+        <div class="wave-row">
+          <div id="wave" class="wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p id="wave-label">Ready</p>
+        </div>
+        <button id="tap-talk" class="tap-talk" type="button">Tap to talk</button>
+        <p id="arm-hint" class="arm-hint">Tap once so I can listen for “Hey Auntie CeCe”.</p>
+      </section>
+
+      <section id="chat" class="chat" aria-live="polite" aria-relevant="additions"></section>
+
+      <section id="call-view" class="call-view" hidden>
+        <div id="call-frame" class="call-frame">
+          <div class="call-badges">
+            <span class="live-badge"><i></i> LIVE</span>
+            <span id="call-timer" class="call-timer">00:00</span>
+          </div>
+          <img id="call-poster" class="call-poster" data-portrait alt="" src="assets/auntie-cece.png" />
+          <video id="simli-video" autoplay playsinline muted></video>
+          <div class="name-badge">Auntie CeCe</div>
+          <div class="you-tile">
+            <div id="you-level" class="you-level"></div>
+            <span>You</span>
+          </div>
+        </div>
+        <p id="call-caption" class="call-caption"></p>
+        <div class="call-controls">
+          <button id="call-mic" class="icon-btn" type="button" aria-label="Mute microphone" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>
+          </button>
+          <button id="call-cc" class="icon-btn" type="button" aria-label="Captions" aria-pressed="true">CC</button>
+          <form id="call-ask" class="call-ask">
+            <input id="call-ask-input" type="text" placeholder="Ask Auntie CeCe..." autocomplete="off" />
+          </form>
+          <button id="call-end" class="end-btn" type="button">End</button>
+        </div>
+        <audio id="simli-audio" autoplay></audio>
+      </section>
+    </div>
+
+    <p id="hearing" class="hearing" hidden></p>
+
+    <form id="composer" class="composer">
+      <label class="sr-only" for="ask">Ask Auntie CeCe</label>
+      <input id="ask" type="text" placeholder="Ask Auntie CeCe anything..." autocomplete="off" />
+      <button id="mic" class="icon-btn mic-btn" type="button" aria-label="Tap to talk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>
+      </button>
+      <button id="send" class="send-btn" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.2 11.4 20.4 3.6c.7-.3 1.4.4 1.1 1.1l-7.8 17.2c-.3.7-1.3.6-1.5-.1l-2-6.2-6.2-2c-.7-.2-.8-1.2-.1-1.5z"/></svg>
+      </button>
+      <label class="switch">
+        <span>Voice on</span>
+        <input id="voice" type="checkbox" checked />
+        <i></i>
+      </label>
+      <button id="share" class="share-btn" type="button">Share</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title">Settings</h2>
+    <p>Free mode works with no keys. Live mode stays off until you save the address of your Cloudflare Worker. This page never stores an API key.</p>
+    <label for="worker-url">Worker address</label>
+    <input id="worker-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://your-name.workers.dev" />
+    <p id="settings-error" class="settings-error" role="alert"></p>
+    <p id="settings-source" class="settings-source"></p>
+    <div class="settings-actions">
+      <button id="save-url" class="gold-btn" type="button">Save</button>
+      <button id="free-url" class="ghost-btn" type="button">Use free mode here</button>
+      <button id="reset-url" class="ghost-btn" type="button">Use config.js</button>
+    </div>
+    <p class="settings-note">Free-mode answers come from <code>persona/facts.json</code>, marked DRAFT for David's approval. If live voice fails, Auntie CeCe answers from those notes instead.</p>
+    <button id="close-settings" class="ghost-btn close-settings" type="button">Close</button>
+  </dialog>
+
+  <noscript>
+    <p class="speech-note">JavaScript is off, so Auntie CeCe can't talk yet. Turn it on and open this page again.</p>
+  </noscript>
+
+  <script src="config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

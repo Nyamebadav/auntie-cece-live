@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Static site. There is no build step. Serve this folder over HTTP and open index.html."
+}

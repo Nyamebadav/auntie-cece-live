@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local `wrangler dev` only. .dev.vars is gitignored.
+# Leave these blank in git. Paste keys only when wrangler asks, or into the ignored file.
+GEMINI_API_KEY=
+SIMLI_API_KEY=
