@@ -1,0 +1,16 @@
+# Hey Auntie CeCe token service.
+# Deploy steps: see worker/README.md. This file is not deployed by the site.
+# NEVER put GEMINI_API_KEY or SIMLI_API_KEY here. Set them with `wrangler secret put`.
+
+name = "auntie-cece-live"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GEMINI_MODEL = "gemini-4-live"
+GEMINI_VOICE = "Kore"
+# Public template face from Simli's own docs. This is not Auntie CeCe's portrait.
+# Free Simli accounts can use template faces. A custom face of the portrait is paid.
+SIMLI_FACE_ID = "14c60d62-6ebf-424d-b626-1f4f91c33b04"
+SIMLI_MAX_SESSION_SECONDS = "600"
+SIMLI_MAX_IDLE_SECONDS = "90"
